@@ -1,0 +1,76 @@
+---
+title: "DBER-SiT Hex Sticker"
+author: "Faith Frings"
+format: html
+editor: visual
+editor_options: 
+  chunk_output_type: console
+---
+
+## DBER-SiT Hex Sticker
+
+[hexSticker package guide](chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://cran.r-project.org/web/packages/hexSticker/hexSticker.pdf)
+
+```{r}
+library(hexSticker)
+library(magick)
+library(sysfonts)
+library(tidyverse)
+library(grid)
+
+#loading in image as magick object
+dbersit_image <- image_read("dber_sit_logo3.png")
+
+#Using this code from community forum to fix border cropping issue
+theme_sticker <- function(size=1.2, ...) {
+    center <- 1
+    radius <- 1
+    h <- radius
+    w <- sqrt(3)/2 * radius
+    m <- 1.05
+    list(
+      theme_transparent() +
+        theme(plot.margin = margin(t=0, r=0, b=0, l=0, unit = "lines"),
+              strip.text = element_blank(),
+              line = element_blank(),
+              text = element_blank(),
+              title = element_blank(), ...),
+      coord_fixed(),
+      scale_y_continuous(expand = c(0, 0), limits = c(center-h*m , center+h*m )),
+      scale_x_continuous(expand = c(0, 0), limits = c(center-w*m , center+w*m ))
+    )
+}
+
+#The code below will automatically save the sticker in the R proj folder under the name "2026.png"
+sticker_obj <- sticker(
+  subplot = dbersit_image,
+  package = "2026",
+  s_width = 2, #dbersit image width
+  s_height = 2, #dbersit image height
+  s_x = 0.96, #dbersit image x coord
+  s_y = 1,#dbersit image y coord
+  p_size = 10, #2026 size
+  p_color = "#447099",#2026 color
+  p_x = 1, #2026 centered on x-axis
+  p_y = 0.45,# 2026 y coord
+  h_size = 1, #border size
+  h_fill = "white",#sticker fill
+  h_color = "#447099",#border color
+  white_around_sticker = FALSE,
+  asp = 1,
+  dpi = 600
+) +
+  theme_sticker()
+##using this code to save the file as DBERSIT_2026.png and set the appropriate dimensions for printing the sticker
+ggsave(
+  filename = "DBERSIT_2026.png",
+  plot = sticker_obj,
+  width = 1.73,
+  height = 2,
+  units = "in",
+  dpi = 600, 
+  bg = "transparent"
+)
+
+```
+
